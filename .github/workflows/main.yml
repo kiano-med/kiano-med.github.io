@@ -22,6 +22,7 @@ jobs:
       - name: Extract static website
         run: |
           unzip -q Kiano-GitHub-Pages.zip -d public
+          for part in Kiano-media.zip Kiano-film.zip; do if [ -f "$part" ]; then unzip -q "$part" -d public; fi; done
           find public -type f -name '*.html' -exec sed -i 's|https://kiano-med.coatedmagnolia1.chatgpt.site/|https://kiano-med.github.io/|g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -29,3 +30,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
